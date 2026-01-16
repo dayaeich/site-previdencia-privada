@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Contato";
+}
+
+<section class="contact-page">
+    <div class="container">
+        <div class="contact-header">
+            <h1>Entre em Contato</h1>
+            <p>Estamos aqui para ajudar você a planejar seu futuro</p>
+        </div>
+
+        <div class="contact-cards-grid">
+            <div class="info-card">
+                <div class="info-icon">📧</div>
+                <h3>Email</h3>
+                <p>contato@futuroseguro.com.br</p>
+                <p>suporte@futuroseguro.com.br</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">📱</div>
+                <h3>Telefone</h3>
+                <p>(11) 3000-0000</p>
+                <p>0800 123 4567</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">📍</div>
+                <h3>Endereço</h3>
+                <p>Av. Paulista, 1000</p>
+                <p>São Paulo - SP, 01310-100</p>
+            </div>
+        </div>
+
+        <div class="contact-cta-center">
+            <a asp-controller="Home" asp-action="Cadastro" class="btn-large-cta">
+                Fazer Cadastro
+                <span class="arrow">→</span>
+            </a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,133 @@
+@{
+    ViewData["Title"] = "Nossos Planos";
+}
+
+<section class="plans-hero">
+    <div class="container">
+        <h1>Escolha o Plano Ideal Para Seu Futuro</h1>
+        <p>Oferecemos opções para todos os perfis de investimento</p>
+    </div>
+</section>
+
+<section class="plans-section">
+    <div class="container">
+        <div class="plans-grid">
+            <div class="plan-card">
+                <div class="plan-badge">Iniciante</div>
+                <h3 class="plan-name">Plano Básico</h3>
+                <div class="plan-price">
+                    <span class="currency">R$</span>
+                    <span class="amount">100</span>
+                    <span class="period">/mês</span>
+                </div>
+                <p class="plan-description">Ideal para quem está começando a investir em previdência privada</p>
+                <ul class="plan-features">
+                    <li>✓ Perfil Conservador</li>
+                    <li>✓ Rentabilidade Estável</li>
+                    <li>✓ Contribuição mínima R$ 100</li>
+                    <li>✓ Suporte via chat</li>
+                    <li>✓ Relatórios trimestrais</li>
+                    <li>✓ Taxa de administração 1,5%</li>
+                </ul>
+                <a asp-controller="Home" asp-action="Cadastro" class="btn-plan">Escolher Plano</a>
+            </div>
+
+            <div class="plan-card featured">
+                <div class="plan-badge popular">Mais Popular</div>
+                <h3 class="plan-name">Plano Intermediário</h3>
+                <div class="plan-price">
+                    <span class="currency">R$</span>
+                    <span class="amount">500</span>
+                    <span class="period">/mês</span>
+                </div>
+                <p class="plan-description">Equilíbrio perfeito entre rentabilidade e segurança</p>
+                <ul class="plan-features">
+                    <li>✓ Perfil Moderado</li>
+                    <li>✓ Rentabilidade Superior</li>
+                    <li>✓ Contribuição mínima R$ 500</li>
+                    <li>✓ Suporte telefônico prioritário</li>
+                    <li>✓ Relatórios mensais</li>
+                    <li>✓ Taxa de administração 1,2%</li>
+                    <li>✓ Consultor dedicado</li>
+                    <li>✓ Rebalanceamento automático</li>
+                </ul>
+                <a asp-controller="Home" asp-action="Cadastro" class="btn-plan">Escolher Plano</a>
+            </div>
+
+            <div class="plan-card elite">
+                <div class="plan-badge exclusive">Exclusivo</div>
+                <h3 class="plan-name">Plano Elite</h3>
+                <div class="plan-price">
+                    <span class="currency">R$</span>
+                    <span class="amount">5.000+</span>
+                    <span class="period">/mês</span>
+                </div>
+                <p class="plan-description">Gestão patrimonial completa e personalizada</p>
+                <ul class="plan-features">
+                    <li>✓ Alto Desempenho</li>
+                    <li>✓ Rentabilidade Premium</li>
+                    <li>✓ Contribuição mínima R$ 5.000</li>
+                    <li>✓ Concierge financeiro</li>
+                    <li>✓ Relatórios personalizados</li>
+                    <li>✓ Taxa de administração 0,5%</li>
+                    <li>✓ Family office</li>
+                    <li>✓ Planejamento sucessório</li>
+                    <li>✓ Acesso a Private Equity</li>
+                    <li>✓ Eventos exclusivos</li>
+                    <li>✓ Consultoria tributária</li>
+                </ul>
+                <a asp-controller="Home" asp-action="Cadastro" class="btn-plan">Escolher Plano</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="comparison-section">
+    <div class="container">
+        <h2>Compare Nossos Planos</h2>
+        <div class="comparison-table-wrapper">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Características</th>
+                        <th>Básico</th>
+                        <th>Intermediário</th>
+                        <th>Elite</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Contribuição Mínima</td>
+                        <td>R$ 100</td>
+                        <td>R$ 500</td>
+                        <td>R$ 5.000</td>
+                    </tr>
+                    <tr>
+                        <td>Rentabilidade Esperada</td>
+                        <td>CDI + 0,5%</td>
+                        <td>CDI + 2%</td>
+                        <td>CDI + 6%</td>
+                    </tr>
+                    <tr>
+                        <td>Taxa de Administração</td>
+                        <td>1,5%</td>
+                        <td>1,2%</td>
+                        <td>0,5%</td>
+                    </tr>
+                    <tr>
+                        <td>Consultor Dedicado</td>
+                        <td>-</td>
+                        <td>✓</td>
+                        <td>✓</td>
+                    </tr>
+                    <tr>
+                        <td>Rebalanceamento</td>
+                        <td>Anual</td>
+                        <td>Trimestral</td>
+                        <td>Sob Demanda</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

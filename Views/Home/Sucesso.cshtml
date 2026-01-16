@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Cadastro Realizado";
+}
+
+<section class="success-page">
+    <div class="container">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h1>Cadastro Realizado com Sucesso!</h1>
+            <p>Recebemos suas informações! Seu cadastro está em análise e em breve você receberá a confirmação.</p>
+            
+            <div class="next-steps">
+                <h3>Próximos Passos:</h3>
+                <ul>
+                    <li>✓ Seu cadastro foi recebido com sucesso</li>
+                    <li>⏳ Nossa equipe analisará suas informações</li>
+                    <li>📧 Você receberá um e-mail quando for aprovado</li>
+                    <li>📞 Em até 48 horas, entraremos em contato</li>
+                    <li>💼 Apresentaremos uma proposta personalizada</li>
+                </ul>
+            </div>
+
+            <div class="success-actions">
+                <a asp-controller="Home" asp-action="Index" class="btn-primary">Voltar ao Início</a>
+                <a asp-controller="Home" asp-action="Planos" class="btn-secondary">Conhecer Mais Planos</a>
+            </div>
+        </div>
+    </div>
+</section>

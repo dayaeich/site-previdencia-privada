@@ -1,0 +1,259 @@
+@model ClienteUsuario
+@{
+    ViewData["Title"] = "Meu Perfil";
+}
+
+<section class="perfil-page">
+    <div class="container">
+        <div class="page-header-cliente">
+            <h1>👤 Meu Perfil</h1>
+            <a asp-controller="Cliente" asp-action="Dashboard" class="btn-secondary">← Voltar ao Dashboard</a>
+        </div>
+
+        <div class="perfil-card">
+            <div class="perfil-header">
+                <div class="avatar">
+                    @Model.NomeCompleto.Substring(0, 1).ToUpper()
+                </div>
+                <div class="perfil-info-header">
+                    <h2>@Model.NomeCompleto</h2>
+                    <p>@@@Model.Usuario</p>
+                </div>
+            </div>
+
+            <div class="perfil-detalhes">
+                <h3>Informações da Conta</h3>
+                
+                <div class="info-row">
+                    <div class="info-label">
+                        <strong>Nome de Usuário:</strong>
+                    </div>
+                    <div class="info-value">
+                        @Model.Usuario
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">
+                        <strong>Nome Completo:</strong>
+                    </div>
+                    <div class="info-value">
+                        @Model.NomeCompleto
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">
+                        <strong>Email:</strong>
+                    </div>
+                    <div class="info-value">
+                        @Model.Email
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">
+                        <strong>CPF:</strong>
+                    </div>
+                    <div class="info-value">
+                        @(Model.CPF ?? "Não informado")
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">
+                        <strong>Data de Cadastro:</strong>
+                    </div>
+                    <div class="info-value">
+                        @Model.DataCriacao.ToString("dd/MM/yyyy")
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">
+                        <strong>Status:</strong>
+                    </div>
+                    <div class="info-value">
+                        @if (Model.Ativo)
+                        {
+                            <span class="status-badge active">✓ Ativo</span>
+                        }
+                        else
+                        {
+                            <span class="status-badge inactive">✗ Inativo</span>
+                        }
+                    </div>
+                </div>
+
+                @if (Model.ClienteId != null)
+                {
+                    <div class="info-row">
+                        <div class="info-label">
+                            <strong>Plano de Previdência:</strong>
+                        </div>
+                        <div class="info-value">
+                            <a asp-controller="Cliente" asp-action="MeuPlano" class="link-plano">
+                                Ver Meu Plano →
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="acoes-perfil">
+            <a asp-controller="Home" asp-action="Contato" class="btn-acao">
+                📞 Entrar em Contato
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+.perfil-page {
+    padding: 3rem 0;
+    background: var(--light);
+    min-height: 85vh;
+}
+
+.page-header-cliente {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+}
+
+.page-header-cliente h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--primary);
+}
+
+.perfil-card {
+    background: white;
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.perfil-header {
+    background: var(--gradient);
+    padding: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--gradient-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--dark);
+    border: 4px solid white;
+}
+
+.perfil-info-header h2 {
+    color: white;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.perfil-info-header p {
+    color: rgba(255,255,255,0.9);
+    font-size: 1.1rem;
+}
+
+.perfil-detalhes {
+    padding: 3rem;
+}
+
+.perfil-detalhes h3 {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--secondary);
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--light);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    color: var(--gray);
+}
+
+.info-value {
+    color: var(--dark);
+    font-weight: 500;
+}
+
+.status-badge {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.status-badge.active {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-badge.inactive {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.link-plano {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link-plano:hover {
+    color: var(--secondary);
+}
+
+.acoes-perfil {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn-acao {
+    padding: 1rem 2.5rem;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-acao:hover {
+    background: #0f2838;
+    transform: translateY(-2px);
+}
+
+@@media (max-width: 768px) {
+    .info-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+}
+</style>

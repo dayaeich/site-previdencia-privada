@@ -1,0 +1,55 @@
+@model IEnumerable<Administrador>
+@{
+    ViewData["Title"] = "Administradores";
+}
+
+<section class="admin-page">
+    <div class="container">
+        <div class="page-header-admin">
+            <div>
+                <h1>⚙️ Administradores</h1>
+                <p>Gerenciamento de contas administrativas</p>
+            </div>
+            <div class="header-actions">
+                <a asp-controller="Admin" asp-action="Dashboard" class="btn-secondary">Voltar ao Dashboard</a>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Usuário</th>
+                        <th>Nome Completo</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Data Criação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var admin in Model)
+                    {
+                        <tr>
+                            <td>#@admin.Id</td>
+                            <td><strong>@admin.Usuario</strong></td>
+                            <td>@admin.NomeCompleto</td>
+                            <td>@admin.Email</td>
+                            <td>
+                                @if (admin.Ativo)
+                                {
+                                    <span class="status-active">● Ativo</span>
+                                }
+                                else
+                                {
+                                    <span class="status-inactive">● Inativo</span>
+                                }
+                            </td>
+                            <td>@admin.DataCriacao.ToString("dd/MM/yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

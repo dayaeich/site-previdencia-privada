@@ -1,0 +1,60 @@
+@model RegistroAdminViewModel
+@{
+    ViewData["Title"] = "Cadastro de Administrador";
+}
+
+<section class="auth-page">
+    <div class="container">
+        <div class="auth-form-wrapper admin-form">
+            <div class="auth-form-header">
+                <h1>⚙️ Criar Conta de Administrador</h1>
+                <p>Usuário deve começar com "adm"</p>
+            </div>
+
+            <form asp-controller="Auth" asp-action="RegistroAdmin" method="post" class="auth-form">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-group">
+                    <label asp-for="Usuario"></label>
+                    <input asp-for="Usuario" class="form-control" placeholder="Ex: admjoao, admaria" />
+                    <small>O usuário deve começar com "adm"</small>
+                    <span asp-validation-for="Usuario" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="NomeCompleto"></label>
+                    <input asp-for="NomeCompleto" class="form-control" placeholder="Nome completo do administrador" />
+                    <span asp-validation-for="NomeCompleto" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" type="email" class="form-control" placeholder="email@futuroseguro.com.br" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Senha"></label>
+                    <input asp-for="Senha" type="password" class="form-control" placeholder="Mínimo 8 caracteres" />
+                    <span asp-validation-for="Senha" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ConfirmarSenha"></label>
+                    <input asp-for="ConfirmarSenha" type="password" class="form-control" placeholder="Digite a senha novamente" />
+                    <span asp-validation-for="ConfirmarSenha" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn-submit-auth-admin">Criar Conta de Admin</button>
+            </form>
+
+            <div class="auth-links">
+                <p>Já tem uma conta? <a asp-controller="Auth" asp-action="Login">Fazer login</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,311 @@
+﻿@model IEnumerable<Cliente>
+@{
+    ViewData["Title"] = "Gerenciar Clientes";
+}
+
+<section class="admin-page">
+    <div class="container">
+        <div class="page-header-admin">
+            <div>
+                <h1>Todos os Clientes</h1>
+                <p>Gerenciamento completo de clientes cadastrados</p>
+            </div>
+            <div class="header-actions">
+                <a asp-controller="Admin" asp-action="Dashboard" class="btn-secondary">Voltar ao Dashboard</a>
+            </div>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <h3>Nenhum cliente cadastrado ainda</h3>
+                <p>Quando houver cadastros de previdência, eles aparecerão aqui</p>
+            </div>
+        }
+        else
+        {
+            <div class="stats-mini">
+                <div class="stat-mini">
+                    <strong>@Model.Count()</strong>
+                    <span>Total de Cadastros</span>
+                </div>
+                <div class="stat-mini">
+                    <strong>@Model.Count(c => c.StatusCadastro == "Pendente")</strong>
+                    <span>Aguardando Aprovação</span>
+                </div>
+                <div class="stat-mini">
+                    <strong>@Model.Where(c => c.StatusCadastro == "Pendente").Sum(c => c.ValorContribuicao).ToString("C")</strong>
+                    <span>Contribuições Pendentes</span>
+                </div>
+                <div class="stat-mini">
+                    <strong>@Model.Count(c => c.StatusCadastro == "Aprovado")</strong>
+                    <span>Aprovados</span>
+                </div>
+                <div class="stat-mini">
+                    <strong>@Model.Where(c => c.StatusCadastro == "Aprovado").Sum(c => c.ValorContribuicao).ToString("C")</strong>
+                    <span>Total em Contribuições</span>
+                </div>
+                <div class="stat-mini">
+                    <strong>@Model.Where(c => c.StatusCadastro == "Rejeitado").Count()</strong>
+                    <span>Rejeitados</span>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>CPF</th>
+                            <th>Email</th>
+                            <th>Telefone</th>
+                            <th>Plano</th>
+                            <th>Contribuição</th>
+                            <th>Status</th>
+                            <th>Data Cadastro</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var cliente in Model)
+                        {
+                            <tr class="@(cliente.StatusCadastro == "Pendente" ? "row-pending" : "")">
+                                <td>#@cliente.Id</td>
+                                <td class="cliente-nome">@cliente.NomeCompleto</td>
+                                <td>@cliente.CPF</td>
+                                <td>@cliente.Email</td>
+                                <td>@cliente.Telefone</td>
+                                <td><span class="badge">@cliente.PlanoEscolhido</span></td>
+                                <td class="valor">@cliente.ValorContribuicao.ToString("C")</td>
+                                <td>
+                                    @if (cliente.StatusCadastro == "Pendente")
+                                    {
+                                        <span class="status-pending">Pendente</span>
+                                    }
+                                    else if (cliente.StatusCadastro == "Aprovado")
+                                    {
+                                        <span class="status-active">✓ Aprovado</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-inactive">✗ Rejeitado</span>
+                                    }
+                                </td>
+                                <td>@cliente.DataCadastro.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>
+                                    @if (cliente.StatusCadastro == "Pendente")
+                                    {
+                                        <div class="action-buttons">
+                                            <form asp-action="AprovarCliente" asp-route-id="@cliente.Id" method="post" style="display:inline;">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn-approve" title="Aprovar">✓</button>
+                                            </form>
+                                            <form asp-action="RejeitarCliente" asp-route-id="@cliente.Id" method="post" style="display:inline;">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn-reject" title="Rejeitar" onclick="return confirm('Tem certeza que deseja rejeitar este cadastro?')">✗</button>
+                                            </form>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">-</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</section>
+
+<style>
+.admin-page {
+    padding: 3rem 0;
+    background: var(--light);
+    min-height: 85vh;
+}
+
+.page-header-admin {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.page-header-admin h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 0.8rem;
+}
+
+.stats-mini {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-mini {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.stat-mini strong {
+    display: block;
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.stat-mini span {
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+.table-card {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table thead {
+    background: var(--gradient);
+    color: white;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 1.2rem;
+    text-align: left;
+}
+
+.admin-table tbody tr {
+    border-bottom: 1px solid var(--light);
+    transition: var(--transition);
+}
+
+.admin-table tbody tr:hover {
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-approve,
+.btn-reject {
+    padding: 0.5rem 0.8rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.btn-approve {
+    background: #28a745;
+    color: white;
+}
+
+.btn-approve:hover {
+    background: #218838;
+}
+
+.btn-reject {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-reject:hover {
+    background: #c82333;
+}
+
+.status-pending {
+    color: #ff9800;
+    font-weight: 600;
+}
+
+.status-active {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.status-inactive {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--secondary);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.text-muted {
+    color: #999;
+}
+
+@@media (max-width: 1024px) {
+    .stats-mini {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@@media (max-width: 768px) {
+    .stats-mini {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header-admin {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .page-header-admin h1 {
+        font-size: 2rem;
+    }
+
+    .admin-table {
+        min-width: 600px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 0.8rem;
+        font-size: 0.85rem;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    .btn-approve,
+    .btn-reject {
+        width: 100%;
+        padding: 0.6rem 0.4rem;
+        font-size: 0.8rem;
+    }
+}
+</style>

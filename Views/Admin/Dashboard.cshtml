@@ -1,0 +1,193 @@
+@{
+    ViewData["Title"] = "Dashboard Administrativo";
+    var totalClientes = ViewBag.TotalClientes;
+    var totalClientesUsuarios = ViewBag.TotalClientesUsuarios;
+    var clientesRecentes = ((IEnumerable<Cliente>)ViewBag.ClientesRecentes);
+    var totalContribuicoesAprovadas = clientesRecentes.Where(c => c.StatusCadastro == "Aprovado").Sum(c => c.ValorContribuicao);
+}
+
+<section class="admin-dashboard">
+    <div class="container">
+        <div class="dashboard-header">
+            <div>
+                <h1>&#9881;&#65039; Dashboard Administrativo</h1>
+                <p>Bem-vindo, @User.Identity!.Name</p>
+            </div>
+            <form asp-controller="Auth" asp-action="Logout" method="post">
+                <button type="submit" class="btn-logout">Sair</button>
+            </form>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-icon">&#128203;</div>
+                <div class="stat-info">
+                    <div class="stat-number">@totalClientes</div>
+                    <div class="stat-label">Clientes Cadastrados</div>
+                </div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon">&#128105;&#8205;&#128104;</div>
+                <div class="stat-info">
+                    <div class="stat-number">@totalClientesUsuarios</div>
+                    <div class="stat-label">Usuários no Sistema</div>
+                </div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon">&#128176;</div>
+                <div class="stat-info">
+                    <div class="stat-number">@totalContribuicoesAprovadas.ToString("C")</div>
+                    <div class="stat-label">Total em Contribuições Aprovadas</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-menu">
+            <a asp-controller="Admin" asp-action="Clientes" class="menu-card">
+                <div class="menu-icon">&#128202;</div>
+                <h3>Ver Todos os Clientes</h3>
+                <p>Lista completa de clientes cadastrados no sistema</p>
+            </a>
+
+            <a asp-controller="Admin" asp-action="ClientesUsuarios" class="menu-card">
+                <div class="menu-icon">&#128100;</div>
+                <h3>Usuários Clientes</h3>
+                <p>Gerenciar contas de usuários do tipo cliente</p>
+            </a>
+
+            <a asp-controller="Admin" asp-action="Administradores" class="menu-card">
+                <div class="menu-icon">&#9881;&#65039;</div>
+                <h3>Administradores</h3>
+                <p>Gerenciar contas de administradores</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+.admin-dashboard {
+    padding: 3rem 0;
+    background: var(--light);
+    min-height: 85vh;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    min-padding: 8px;
+}
+
+.dashboard-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.btn-logout {
+    padding: 0.8rem 2rem;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-logout:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.stat-box {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: var(--transition);
+}
+
+.stat-box:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-icon {
+    font-size: 3rem;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.stat-label {
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+.dashboard-menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.menu-card {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border: 2px solid var(--secondary);
+}
+
+.menu-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.menu-card h3 {
+    color: var(--primary);
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+}
+
+.menu-card p {
+    color: var(--gray);
+    font-size: 0.95rem;
+}
+
+@@media (max-width: 968px) {
+    .stats-grid, .dashboard-menu {
+        grid-template-columns: 1fr;
+    }
+}
+</style>

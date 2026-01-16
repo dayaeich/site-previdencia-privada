@@ -1,0 +1,129 @@
+@{
+    ViewData["Title"] = "Início";
+}
+
+<section class="hero">
+    <div class="hero-background"></div>
+    <div class="container hero-content">
+        <div class="hero-text">
+            <h1 class="hero-title">
+                Seu Futuro <br/>
+                <span class="highlight">Merece Proteção</span>
+            </h1>
+            <p class="hero-subtitle">
+                Planeje hoje a aposentadoria dos seus sonhos com os melhores planos de previdência privada do mercado.
+            </p>
+            <div class="hero-buttons">
+                <a asp-controller="Home" asp-action="Cadastro" class="btn-hero-primary">
+                    Simular Meu Plano
+                    <span class="arrow">→</span>
+                </a>
+                <a asp-controller="Home" asp-action="Planos" class="btn-hero-secondary">
+                    Conhecer Planos
+                </a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-card">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Anos de Experiência</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Clientes Satisfeitos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">R$ 2B+</div>
+                <div class="stat-label">Patrimônio Administrado</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+        <div class="section-header">
+            <h2>Por Que Escolher a FuturoSeguro?</h2>
+            <p>Benefícios exclusivos para garantir seu futuro</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Segurança Total</h3>
+                <p>Seus investimentos protegidos com as melhores práticas de segurança e regulamentação.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Rentabilidade</h3>
+                <p>Retornos consistentes acima da média do mercado para fazer seu patrimônio crescer.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Benefícios Fiscais</h3>
+                <p>Aproveite vantagens tributárias exclusivas para planos de previdência privada.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Personalização</h3>
+                <p>Planos sob medida para seu perfil e objetivos de aposentadoria.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Atendimento VIP</h3>
+                <p>Consultores especializados dedicados ao seu sucesso financeiro.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Tecnologia</h3>
+                <p>Acompanhe seus investimentos em tempo real com nossa plataforma digital.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Comece a Construir Seu Futuro Hoje</h2>
+            <p>Faça uma simulação gratuita e descubra quanto você pode acumular para sua aposentadoria</p>
+            <a asp-controller="Home" asp-action="Cadastro" class="btn-cta">
+                Fazer Simulação Gratuita
+                <span class="arrow">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="testimonials">
+    <div class="container">
+        <div class="section-header">
+            <h2>O Que Nossos Clientes Dizem</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"A melhor decisão que tomei foi investir na minha previdência privada. Hoje tenho tranquilidade sobre meu futuro."</p>
+                <div class="testimonial-author">
+                    <strong>Maria Silva</strong>
+                    <span>Empresária, 45 anos</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"Atendimento excepcional e rentabilidade acima das minhas expectativas. Recomendo fortemente!"</p>
+                <div class="testimonial-author">
+                    <strong>João Santos</strong>
+                    <span>Engenheiro, 52 anos</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"Com a FuturoSeguro, consegui planejar minha aposentadoria de forma inteligente e segura."</p>
+                <div class="testimonial-author">
+                    <strong>Ana Paula Costa</strong>
+                    <span>Médica, 38 anos</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

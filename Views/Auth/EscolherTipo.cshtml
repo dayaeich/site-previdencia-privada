@@ -1,0 +1,176 @@
+@{
+    ViewData["Title"] = "Escolher Tipo de Conta";
+}
+
+<section class="auth-page">
+    <div class="container">
+        <div class="auth-wrapper">
+            <div class="auth-header">
+                <h1>Bem-vindo ao FuturoSeguro</h1>
+                <p>Escolha o tipo de conta que deseja criar</p>
+            </div>
+
+            <div class="tipo-cards">
+                <div class="tipo-card">
+                    <div class="tipo-icon">👤</div>
+                    <h3>Conta de Cliente</h3>
+                    <p>Acesse seu dashboard pessoal, gerencie seus planos de previdência e acompanhe seus investimentos</p>
+                    <ul class="tipo-features">
+                        <li>✓ Dashboard personalizado</li>
+                        <li>✓ Acompanhamento de planos</li>
+                        <li>✓ Simulações</li>
+                        <li>✓ Histórico completo</li>
+                    </ul>
+                    <a asp-controller="Auth" asp-action="RegistroCliente" class="btn-tipo">
+                        Criar Conta de Cliente
+                    </a>
+                </div>
+
+                <div class="tipo-card admin-card">
+                    <div class="tipo-icon">⚙️</div>
+                    <h3>Conta de Administrador</h3>
+                    <p>Gerencie clientes, visualize relatórios e tenha acesso completo ao sistema</p>
+                    <ul class="tipo-features">
+                        <li>✓ Gerenciar 
+
+                        </li>
+                        <li>✓ Relatórios completos</li>
+                        <li>✓ Administração total</li>
+                        <li>✓ Estatísticas em tempo real</li>
+                    </ul>
+                    <a asp-controller="Auth" asp-action="RegistroAdmin" class="btn-tipo-admin">
+                        Criar Conta de Administrador
+                    </a>
+                </div>
+            </div>
+
+            <div class="login-redirect">
+                <p>Já possui uma conta? <a asp-controller="Auth" asp-action="Login">Fazer Login</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.auth-page {
+    padding: 4rem 0;
+    background: var(--light);
+    min-height: 80vh;
+}
+
+.auth-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.auth-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.tipo-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.tipo-card {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.tipo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.admin-card {
+    border: 2px solid var(--secondary);
+}
+
+.tipo-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+}
+
+.tipo-card h3 {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.tipo-card p {
+    color: var(--gray);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.tipo-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.tipo-features li {
+    padding: 0.5rem 0;
+    color: var(--dark);
+}
+
+.btn-tipo, .btn-tipo-admin {
+    display: inline-block;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-tipo {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-tipo:hover {
+    background: #0f2838;
+    transform: translateY(-2px);
+}
+
+.btn-tipo-admin {
+    background: var(--gradient-gold);
+    color: var(--dark);
+}
+
+.btn-tipo-admin:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+}
+
+.login-redirect {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.login-redirect a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+@@media (max-width: 768px) {
+    .tipo-cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>

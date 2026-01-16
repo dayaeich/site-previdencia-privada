@@ -1,0 +1,101 @@
+@model IEnumerable<ClienteUsuario>
+@{
+    ViewData["Title"] = "Usuários Clientes";
+}
+
+<section class="admin-page">
+    <div class="container">
+        <div class="page-header-admin">
+            <div>
+                <h1>👥 Usuários Clientes</h1>
+                <p>Gerenciamento de contas de usuários</p>
+            </div>
+            <div class="header-actions">
+                <a asp-controller="Admin" asp-action="Dashboard" class="btn-secondary">← Voltar ao Dashboard</a>
+            </div>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <div class="empty-icon">👤</div>
+                <h3>Nenhum usuário cliente cadastrado</h3>
+                <p>Quando usuários criarem contas, eles aparecerão aqui</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-card">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuário</th>
+                            <th>Nome Completo</th>
+                            <th>Email</th>
+                            <th>CPF</th>
+                            <th>Plano Vinculado</th>
+                            <th>Status</th>
+                            <th>Data Criação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var usuario in Model)
+                        {
+                            <tr>
+                                <td>#@usuario.Id</td>
+                                <td><strong>@usuario.Usuario</strong></td>
+                                <td>@usuario.NomeCompleto</td>
+                                <td>@usuario.Email</td>
+                                <td>@(usuario.CPF ?? "Não informado")</td>
+                                <td>
+                                    @if (usuario.ClienteId != null)
+                                    {
+                                        <span class="badge badge-success">✓ Sim</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-warning">✗ Não</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (usuario.Ativo)
+                                    {
+                                        <span class="status-active">● Ativo</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-inactive">● Inativo</span>
+                                    }
+                                </td>
+                                <td>@usuario.DataCriacao.ToString("dd/MM/yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</section>
+
+<style>
+.badge-success {
+    background: #28a745;
+    color: white;
+}
+
+.badge-warning {
+    background: #ffc107;
+    color: #000;
+}
+
+.status-active {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.status-inactive {
+    color: #dc3545;
+    font-weight: 600;
+}
+</style>

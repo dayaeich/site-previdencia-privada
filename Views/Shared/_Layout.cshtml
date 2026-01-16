@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FuturoSeguro Previdência</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <span class="logo-icon">◆</span>
+                    <span class="logo-text">FuturoSeguro</span>
+                </a>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="navbar-menu">
+                    <li><a asp-controller="Home" asp-action="Index">Início</a></li>
+                    <li><a asp-controller="Home" asp-action="Planos">Planos</a></li>
+                    <li><a asp-controller="Home" asp-action="Sobre">Sobre</a></li>
+                    <li><a asp-controller="Home" asp-action="Contato">Contato</a></li>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        @if (User.IsInRole("Administrador"))
+                        {
+                            <li><a asp-controller="Admin" asp-action="Dashboard" class="btn-primary">Dashboard Admin</a></li>
+                        }
+                        else if (User.IsInRole("Cliente"))
+                        {
+                            <li><a asp-controller="Cliente" asp-action="Dashboard" class="btn-primary">Meu Dashboard</a></li>
+                        }
+                        <li>
+                            <form asp-controller="Auth" asp-action="Logout" method="post" style="display:inline;">
+                                <button type="submit" class="btn-secondary">Sair</button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li><a asp-controller="Auth" asp-action="Login" class="btn-primary">Login</a></li>
+                        <li><a asp-controller="Home" asp-action="Cadastro" class="btn-secondary">Simular Agora</a></li>
+                    }
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><span class="logo-icon">◆</span> FuturoSeguro</h3>
+                    <p>Construindo um futuro próspero e seguro para você e sua família.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a asp-controller="Home" asp-action="Planos">Nossos Planos</a></li>
+                        <li><a asp-controller="Home" asp-action="Sobre">Sobre Nós</a></li>
+                        <li><a asp-controller="Home" asp-action="Contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <p>📧 contato@futuroseguro.com.br</p>
+                    <p>📱 (11) 3000-0000</p>
+                    <p>📍 São Paulo, SP</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Horário de Atendimento</h4>
+                    <p>Segunda a Sexta</p>
+                    <p>09:00 às 18:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FuturoSeguro Previdência Privada. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

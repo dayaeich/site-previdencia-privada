@@ -1,0 +1,330 @@
+﻿@model ClienteUsuario
+@{
+    ViewData["Title"] = "Meu Dashboard";
+}
+
+<section class="cliente-dashboard">
+    <div class="container">
+        <div class="dashboard-header">
+            <div>
+                <h1>&#128075; Olá, @Model.NomeCompleto!</h1>
+                <p>Bem-vindo ao seu painel pessoal</p>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            @if (Model.Cliente == null)
+            {
+                <div class="welcome-card">
+                    <div class="welcome-icon">&#127919;</div>
+                    <h2>Comece Seu Planejamento Financeiro</h2>
+                    <p>Você ainda não possui um plano de previdência privada cadastrado. Comece agora a construir seu futuro!</p>
+                    <a asp-controller="Cliente" asp-action="CadastrarPlano" class="btn-hero-primary">
+                        Cadastrar Meu Plano
+                        <span>→</span>
+                    </a>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-icon">&#128737;</div>
+                        <h3>Segurança</h3>
+                        <p>Seus dados estão protegidos com criptografia de ponta</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">&#128200;</div>
+                        <h3>Rentabilidade</h3>
+                        <p>Acompanhe o crescimento do seu patrimônio</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">&#128188;</div>
+                        <h3>Consultoria</h3>
+                        <p>Suporte especializado sempre que precisar</p>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="plano-ativo">
+                    <h2>&#128202; Seu Plano Ativo</h2>
+                    <div class="plano-detalhes">
+                        <div class="plano-info">
+                            <div class="info-item">
+                                <span class="label">Plano:</span>
+                                <span class="value"><strong>@Model.Cliente.PlanoEscolhido</strong></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Contribuição Mensal:</span>
+                                <span class="value valor-destaque">@Model.Cliente.ValorContribuicao.ToString("C")</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Data de Adesão:</span>
+                                <span class="value">@Model.Cliente.DataCadastro.ToString("dd/MM/yyyy")</span>
+                            </div>
+                        </div>
+                        <a asp-controller="Cliente" asp-action="MeuPlano" class="btn-ver-detalhes">
+                            Ver Detalhes Completos →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="projecao-card">
+                    <h3>&#128200; Projeção de Acumulação</h3>
+                    <p>Em <strong>10 anos</strong>, com contribuições mensais de <strong>@Model.Cliente.ValorContribuicao.ToString("C")</strong>:</p>
+                    <div class="projecao-valor">
+                        @{
+                            var projecao10Anos = Model.Cliente.ValorContribuicao * 120 * 1.5m; // Simulação simplificada
+                            var projecao20Anos = Model.Cliente.ValorContribuicao * 240 * 2.2m;
+                        }
+                        <div class="projecao-item">
+                            <span class="anos">10 anos</span>
+                            <span class="valor">~@projecao10Anos.ToString("C")</span>
+                        </div>
+                        <div class="projecao-item">
+                            <span class="anos">20 anos</span>
+                            <span class="valor">~@projecao20Anos.ToString("C")</span>
+                        </div>
+                    </div>
+                    <small>*Valores aproximados considerando rentabilidade média estimada</small>
+                </div>
+            }
+
+            <div class="menu-rapido">
+                <a asp-controller="Cliente" asp-action="Perfil" class="menu-item">
+                    <div class="menu-icon">&#128100;</div>
+                    <div>
+                        <h4>Meu Perfil</h4>
+                        <p>Ver e editar informações</p>
+                    </div>
+                </a>
+                <a asp-controller="Home" asp-action="Planos" class="menu-item">
+                    <div class="menu-icon">&#128188;</div>
+                    <div>
+                        <h4>Conhecer Planos</h4>
+                        <p>Ver todos os planos disponíveis</p>
+                    </div>
+                </a>
+                <a asp-controller="Home" asp-action="Contato" class="menu-item">
+                    <div class="menu-icon">&#128222;</div>
+                    <div>
+                        <h4>Suporte</h4>
+                        <p>Fale com nossos consultores</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.cliente-dashboard {
+    padding: 3rem 0;
+    background: var(--light);
+    min-height: 85vh;
+}
+
+.dashboard-header {
+    margin-bottom: 3rem;
+    min-padding: 8px;
+}
+
+.welcome-card {
+    background: linear-gradient(135deg, var(--primary) 0%, #2d5a7b 100%);
+    padding: 4.5rem;
+    border-radius: 25px;
+    text-align: center;
+    color: white;
+    margin-bottom: 3rem;
+    min-padding: 8px;
+}
+
+.welcome-icon {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+}
+
+.welcome-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.welcome-card p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.info-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.info-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.info-card h3 {
+    color: var(--primary);
+    margin-bottom: 0.8rem;
+}
+
+.plano-ativo {
+    background: white;
+    padding: 3rem;
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+}
+
+.plano-ativo h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary);
+    margin-bottom: 2rem;
+}
+
+.plano-detalhes {
+    background: var(--light);
+    padding: 2rem;
+    border-radius: 15px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.label {
+    color: var(--gray);
+    font-weight: 500;
+}
+
+.value {
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.valor-destaque {
+    color: var(--success);
+    font-size: 1.3rem;
+}
+
+.btn-ver-detalhes {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.8rem 2rem;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-ver-detalhes:hover {
+    background: #0f2838;
+    transform: translateY(-2px);
+}
+
+.projecao-card {
+    background: var(--gradient-gold);
+    padding: 2.5rem;
+    border-radius: 20px;
+    margin-bottom: 3rem;
+}
+
+.projecao-card h3 {
+    color: var(--dark);
+    margin-bottom: 1rem;
+}
+
+.projecao-valor {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.projecao-item {
+    background: rgba(255,255,255,0.9);
+    padding: 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.projecao-item .anos {
+    display: block;
+    color: var(--gray);
+    margin-bottom: 0.5rem;
+}
+
+.projecao-item .valor {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.menu-rapido {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.menu-item {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: var(--transition);
+}
+
+.menu-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.menu-item .menu-icon {
+    font-size: 2.5rem;
+}
+
+.menu-item h4 {
+    color: var(--primary);
+    margin-bottom: 0.3rem;
+}
+
+.menu-item p {
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+@@media (max-width: 968px) {
+    .info-grid, .menu-rapido {
+        grid-template-columns: 1fr;
+    }
+    .projecao-valor {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
